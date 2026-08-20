@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
+  --background: #f3f2ed;
+  --foreground: #18181b;
+  --primary: #18181b;
   --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --secondary: #d4f34a;
+  --secondary-foreground: #18181b;
+  --accent: #ff6b4a;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
+  --lime: #d4f34a;
+  --coral: #ff6b4a;
+  --muted: #ebe9e2;
+  --muted-foreground: #71717a;
+  --border: #d8d6cf;
+  --ring: #18181b;
   --card: #ffffff;
-  --radius: 12px;
+  --dark: #18181b;
+  --radius: 16px;
 }
 
 @theme inline {
@@ -21,23 +25,40 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
+  --color-dark: var(--dark);
   --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-heading: var(--font-space-grotesk);
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 @keyframes accordion-down {
@@ -50,12 +71,21 @@ body {
   to { height: 0; }
 }
 
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 .animate-accordion-down {
   animation: accordion-down 0.2s ease-out;
 }
 
 .animate-accordion-up {
   animation: accordion-up 0.2s ease-out;
+}
+
+.animate-float-soft {
+  animation: float-soft 5s ease-in-out infinite;
 }
 
 .prose-store p + p {
@@ -68,4 +98,13 @@ html {
 
 body {
   overflow-x: hidden;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

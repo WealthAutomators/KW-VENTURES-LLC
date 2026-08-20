@@ -18,9 +18,11 @@ import { cn } from "@/lib/utils";
 interface ProductCardProps {
   product: Product;
   className?: string;
+  /** Larger image area for featured/mixed grid placements */
+  featured?: boolean;
 }
 
-export const ProductCard = memo(function ProductCard({ product, className }: ProductCardProps) {
+export const ProductCard = memo(function ProductCard({ product, className, featured = false }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -48,7 +50,12 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         transition={{ duration: 0.4 }}
         whileHover={{ y: -4 }}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+        <div
+          className={cn(
+            "relative overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg",
+            featured ? "aspect-[4/5] min-h-[280px] md:min-h-[420px]" : "aspect-[4/5]"
+          )}
+        >
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.images[0]}
@@ -59,7 +66,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
                 "object-cover transition-all duration-500",
                 isHovered && product.images[1] ? "opacity-0 scale-105" : "opacity-100"
               )}
-              sizes="(max-width: 768px) 50vw, 25vw"
+              sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
             />
             {product.images[1] && (
               <Image
@@ -71,7 +78,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
                   "object-cover transition-all duration-500",
                   isHovered ? "opacity-100 scale-105" : "opacity-0"
                 )}
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
               />
             )}
           </Link>

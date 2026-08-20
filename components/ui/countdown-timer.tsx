@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface CountdownTimerProps {
   endTime: string;
   className?: string;
+  variant?: "default" | "onDark";
 }
 
 function pad(n: number) {
@@ -21,13 +23,15 @@ function calculateTimeLeft(endTime: string) {
   };
 }
 
-export function CountdownTimer({ endTime, className }: CountdownTimerProps) {
+export function CountdownTimer({ endTime, className, variant = "default" }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(endTime));
 
   useEffect(() => {
     const interval = setInterval(() => setTimeLeft(calculateTimeLeft(endTime)), 1000);
     return () => clearInterval(interval);
   }, [endTime]);
+
+  const onDark = variant === "onDark";
 
   return (
     <div className={className}>
@@ -38,10 +42,22 @@ export function CountdownTimer({ endTime, className }: CountdownTimerProps) {
           { label: "Sec", value: timeLeft.seconds },
         ].map((unit) => (
           <div key={unit.label} className="flex flex-col items-center">
-            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-sm font-semibold text-white">
+            <span
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-md text-sm font-semibold",
+                onDark
+                  ? "bg-secondary text-secondary-foreground"
+                  : "bg-primary text-primary-foreground"
+              )}
+            >
               {pad(unit.value)}
             </span>
-            <span className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span
+              className={cn(
+                "mt-1 text-[10px] uppercase tracking-wider",
+                onDark ? "text-white/50" : "text-muted-foreground"
+              )}
+            >
               {unit.label}
             </span>
           </div>

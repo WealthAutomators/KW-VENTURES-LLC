@@ -2,39 +2,46 @@ import { NavLink } from "@/types";
 import { categories } from "./categories";
 
 export const navigationLinks: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Discover", href: "/new-arrivals" },
   {
-    label: "Categories",
+    label: "Collections",
     href: "/categories",
     children: categories.map((c) => ({
       label: c.name,
       href: `/categories/${c.slug}`,
     })),
   },
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "Best Sellers", href: "/best-sellers" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Deals", href: "/shop?sale=true" },
 ];
 
 export const footerLinks = {
-  company: [
+  shop: [
+    { label: "All Products", href: "/shop" },
+    { label: "New Arrivals", href: "/new-arrivals" },
+    { label: "Best Sellers", href: "/best-sellers" },
+    { label: "Deals", href: "/shop?sale=true" },
+  ],
+  discover: [
+    { label: "Categories", href: "/categories" },
     { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Careers", href: "/contact" },
     { label: "FAQs", href: "/faq" },
   ],
-  customerCare: [
+  support: [
+    { label: "Contact Us", href: "/contact" },
     { label: "Track Order", href: "/track-order" },
     { label: "Returns", href: "/returns" },
-    { label: "Shipping Policy", href: "/shipping" },
-    { label: "Support", href: "/contact" },
+    { label: "Shipping", href: "/shipping" },
   ],
-  legal: [
+  policies: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Refund Policy", href: "/refund" },
+  ],
+  company: [
+    { label: "About KW Ventures", href: "/about" },
+    { label: "Contact", href: "/contact" },
+    { label: "Careers", href: "/contact" },
   ],
 };
 
