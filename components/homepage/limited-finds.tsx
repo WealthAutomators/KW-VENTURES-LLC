@@ -35,7 +35,9 @@ export function LimitedFinds() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {deals.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <div key={product.id} className="rounded-2xl bg-white p-3 text-foreground">
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
 
