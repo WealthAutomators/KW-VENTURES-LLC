@@ -22,7 +22,7 @@ export const testimonials: Testimonial[] = [
     name: "Elena R.",
     rating: 5,
     text: "We reach for the Bamboo Bath Mat after every shower almost daily. Sturdy, easy to use, and easy wipe-clean surface turned out to be genuinely useful.",
-    location: "Pompano Beach, FL",
+    location: "Austin, TX",
     product: "Bamboo Bath Mat",
   },
   {
