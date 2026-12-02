@@ -31,7 +31,7 @@ export default function AboutPage() {
               life live in one place.
             </p>
             <p className="mt-4">
-              Based in Pompano Beach, Florida, we partner with trusted suppliers to bring competitive
+              We partner with trusted suppliers to bring competitive
               prices without compromising on quality. Every product in our catalog is selected with
               care, and our team is dedicated to making your shopping experience smooth from browsing
               to checkout.

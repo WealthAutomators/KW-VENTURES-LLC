@@ -48,14 +48,6 @@ export default function RootLayout({
     name: company.name,
     description: company.description,
     email: company.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: company.address.street,
-      addressLocality: company.address.city,
-      addressRegion: company.address.state,
-      postalCode: company.address.zip,
-      addressCountry: "US",
-    },
   };
 
   return (

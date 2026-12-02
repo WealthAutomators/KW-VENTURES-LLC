@@ -5,13 +5,6 @@ export const company = {
   description:
     "KW VENTURES LLC is a curated marketplace for thoughtfully selected products across home, work, tech, and everyday life — helping you discover useful finds that make living a little better.",
   email: "kwventuresecom@gmail.com",
-  address: {
-    street: "208 N Federal Highway, Unit 623",
-    city: "Pompano Beach",
-    state: "FL",
-    zip: "33062",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/kwventuresllc",
     facebook: "https://facebook.com/kwventuresllc",
